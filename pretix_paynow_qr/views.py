@@ -1,7 +1,7 @@
 from django.http import Http404, HttpResponse, HttpResponseNotAllowed
 from pretix.base.models import Order
 
-from . import lookup, qrimage, savejs
+from . import lookup, qrimage, savejs, themecss
 
 
 def _find_order(request, code, secret):
@@ -34,5 +34,13 @@ def save_js(request, **kwargs):
     if request.method not in ('GET', 'HEAD'):
         return HttpResponseNotAllowed(['GET', 'HEAD'])
     response = HttpResponse(savejs.SCRIPT, content_type='application/javascript; charset=utf-8')
+    response['Cache-Control'] = 'public, max-age=3600'
+    return response
+
+
+def theme_css(request, **kwargs):
+    if request.method not in ('GET', 'HEAD'):
+        return HttpResponseNotAllowed(['GET', 'HEAD'])
+    response = HttpResponse(themecss.CSS, content_type='text/css; charset=utf-8')
     response['Cache-Control'] = 'public, max-age=3600'
     return response

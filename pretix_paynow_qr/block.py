@@ -14,7 +14,7 @@ def _script(payload):
     data = json.dumps(payload).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     return (
         '<script type="application/json" data-size="220" data-replace-with-qr '
-        'data-desc="PayNow QR code for this order">%s</script>' % data
+        'data-desc="paynow qr code for this order">%s</script>' % data
     )
 
 
@@ -23,8 +23,8 @@ def _image_column(qr_url, js_url, reference):
     script = '<script src="%s" defer></script>' % e(js_url) if js_url else ''
     return (
         '<div class="col-md-5 col-xs-12 text-center" role="figure">'
-        '<img class="img-responsive center-block" src="%s" width="220" height="220" alt="PayNow QR code for this order">'
-        '<p><a class="btn btn-default" href="%s?download=1" download="paynow-%s.png" data-paynow-save>Save QR code</a></p>%s</div>'
+        '<img class="img-responsive center-block" src="%s" width="220" height="220" alt="paynow qr code for this order">'
+        '<p><a class="btn btn-default" href="%s?download=1" download="paynow-%s.png" data-paynow-save>save qr code</a></p>%s</div>'
     ) % (e(qr_url), e(qr_url), e(reference), script)
 
 
@@ -37,22 +37,22 @@ def render_block(payload, amount_text, reference, uen, merchant_name, test_mode,
     else:
         qr = ''
     steps = (
-        'Scan the QR code with your banking app.'
+        'scan the qr code with your banking app.'
         if payload else
-        'Open your banking app, choose PayNow, pay to the UEN below and type the reference exactly.'
+        'open your banking app, choose paynow, pay to the uen below and type the reference exactly.'
     )
     test = (
-        '<p class="alert alert-warning">Test mode.</p>'
+        '<p class="alert alert-warning">test mode.</p>'
         if test_mode else ''
     )
     return (
-        '<div class="panel panel-primary" id="%s"><div class="panel-heading"><h3 class="panel-title">Pay with PayNow</h3></div>'
+        '<div class="panel panel-primary" id="%s"><div class="panel-heading"><h3 class="panel-title">pay with paynow</h3></div>'
         '<div class="panel-body">%s<div class="row">%s<div class="%s col-xs-12"><p>%s</p><dl class="dl-horizontal">'
-        '<dt>Amount</dt><dd><strong>%s</strong></dd>'
-        '<dt>Reference</dt><dd><strong>%s</strong></dd>'
-        '<dt>Pay to</dt><dd>%s (UEN %s)</dd></dl>'
-        '<p class="text-muted">If your app does not fill in the reference, type it exactly as shown. '
-        'We email your ticket when the payment arrives. Please save a screenshot of your PayNow receipt and keep your reference as proof of purchase.</p></div></div></div></div>'
+        '<dt>amount</dt><dd><strong>%s</strong></dd>'
+        '<dt>reference</dt><dd><strong>%s</strong></dd>'
+        '<dt>pay to</dt><dd>%s (UEN %s)</dd></dl>'
+        '<p class="text-muted">if your app doesn\'t fill in the reference, type it exactly as shown. '
+        'we\'ll email your ticket once the payment arrives. please save a screenshot of your paynow receipt and keep your reference as proof of purchase.</p></div></div></div></div>'
     ) % (CSS_ID, test, qr, 'col-md-7' if payload else 'col-md-12', e(steps), e(amount_text), e(reference), e(merchant_name), e(uen))
 
 
